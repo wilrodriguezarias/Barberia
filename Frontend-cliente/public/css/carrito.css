@@ -1,0 +1,73 @@
+.carrito-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100%;
+    background: white;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+    z-index: 30;
+    transition: right 0.3s ease;
+    padding: 20px;
+    overflow-y: auto;
+}
+.carrito-sidebar.open {
+    right: 0;
+}
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+.close-carrito {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #000;
+}
+#carritoBoton {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #d19f68;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 25;
+}
+#carritoBoton .badge {
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 4px 7px;
+    font-size: 12px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+.btn-cantidad{
+    background-color: #191c24;
+    border: 1px solid #191c24;
+    cursor: pointer;
+}
+.bnt-eliminar-pd-carrito{
+    background: transparent;
+    color: #dd0707;
+    border: none;
+    font-size: 12px;
+    padding: 0;
+    cursor: pointer;
+}
+.bnt-eliminar-pd-carrito:hover{
+    text-decoration: underline;
+}

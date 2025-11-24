@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Finalizar Compra</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="public/css/pasarela_pago.css">
+
+</head>
+<body>
+    <div class="checkout-container">
+        <!-- LADO IZQUIERDO - FORMULARIO -->
+        <div class="checkout-form">
+            <div class="form-header">
+                <h1><i class="fas fa-shopping-cart"></i> Finalizar Compra</h1>
+                <p>Complete la información para procesar su pedido</p>
+            </div>
+
+            <!-- TIPO DE ENTREGA -->
+            <div class="form-group">
+                <label>Tipo de Entrega</label>
+                <div class="delivery-options">
+                    <div class="delivery-option">
+                        <input type="radio" id="domicilio" name="delivery" value="domicilio">
+                        <label for="domicilio">
+                            <i class="fas fa-truck"></i>
+                            <span>Entrega a Domicilio</span>
+                        </label>
+                    </div>
+                    <div class="delivery-option">
+                        <input type="radio" id="sucursal" name="delivery" value="sucursal">
+                        <label for="sucursal">
+                            <i class="fas fa-store"></i>
+                            <span>Recoger en Sucursal</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETALLES ENTREGA A DOMICILIO -->
+            <div id="domicilio-details" class="delivery-details">
+                <div class="form-group">
+                    <label for="ciudad">Ciudad</label>
+                    <select id="ciudad" class="form-control">
+                        <option value="">Seleccione una ciudad</option>
+                        <option value="santa-cruz">Santa Cruz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección Completa</label>
+                    <textarea id="direccion" class="form-control" rows="3" placeholder="Ingrese su dirección completa (calle, número, zona, referencias)"></textarea>
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN SUCURSAL -->
+            <div id="sucursal-info" class="sucursal-info">
+                <h3><i class="fas fa-map-marker-alt"></i> Información de la Sucursal</h3>
+                <p><strong>Dirección:</strong> Av. San Martín #1234, Zona Centro, Santa Cruz</p>
+                <p><strong>Horarios de Atención:</strong></p>
+                <p>Lunes a Domingo: 9:00 AM - 9:00 PM</p>
+                <p><i class="fas fa-info-circle"></i> Su pedido estará listo para recoger en 30 minutos</p>
+            </div>
+
+            <!-- FORMA DE PAGO -->
+            <div class="form-group">
+                <label>Forma de Pago</label>
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <input type="radio" id="efectivo" name="payment" value="efectivo">
+                        <label for="efectivo">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Efectivo</span>
+                        </label>
+                    </div>
+                    <div class="payment-method">
+                        <input type="radio" id="qr" name="payment" value="qr">
+                        <label for="qr">
+                            <i class="fas fa-qrcode"></i>
+                            <span>Código QR</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR CODE -->
+            <div id="qr-container" class="qr-container">
+                <h3><i class="fas fa-qrcode"></i> Escanea el Código QR</h3>
+                <div class="qr-code">
+                    <img src="https://via.placeholder.com/180x180/667eea/ffffff?text=QR+CODE" alt="Código QR">
+                </div>
+                <p><strong>Monto a pagar:</strong> <span id="qr-amount">Bs. 0.00</span></p>
+                <p style="font-size: 14px; color: #666;">Escanea con tu app bancaria favorita</p>
+            </div>
+
+            <button class="checkout-btn" onclick="procesarPedido()">
+                <i class="fas fa-credit-card"></i> Confirmar Pedido
+            </button>
+        </div>
+
+        <!-- LADO DERECHO - RESUMEN DEL PEDIDO -->
+        <div class="order-summary">
+            <div class="summary-header">
+                <h2>Resumen del Pedido</h2>
+                <p id="cart-summary">Cargando productos...</p>
+            </div>
+
+            <div class="products-list" id="products-list">
+                <!-- Los productos se cargarán dinámicamente aquí -->
+            </div>
+
+            <!-- Mensaje cuando el carrito está vacío -->
+            <div id="empty-cart" class="text-center" style="display: none; padding: 40px;">
+                <i class="fas fa-shopping-cart" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                <h3 style="color: #666;">Tu carrito está vacío</h3>
+                <p style="color: #999;">Agrega productos a tu carrito para continuar</p>
+            </div>
+
+            <div class="order-total">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Bs. 0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Costo de envío:</span>
+                    <span id="shipping-cost">Bs. 0.00</span>
+                </div>
+                <div class="total-row final">
+                    <span>Total:</span>
+                    <span id="final-total">Bs. 0.00</span>
+                </div>
+            </div>
+
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Compra 100% Segura</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalGracias" class="modal-gracias" style="display: none;">
+        <div class="modal-contenido">
+            <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>¡Gracias por tu compra!</h2>
+            <p>Para más información del pedido comunicarse al <strong>+591 74619000</strong>.</p>
+            <button onclick="cerrarModalGracias()">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="./assets/js/auth.js"></script>
+    <script src="./public/js/pasarela_pago.js"></script>
+
+    <script>
+        // Variables globales
+        const subtotal = 455.00;
+        const costoEnvioDomicilio = 25.00;
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+            const paymentRadios = document.querySelectorAll('input[name="payment"]');
+
+            deliveryRadios.forEach(radio => {
+                radio.addEventListener('change', handleDeliveryChange);
+            });
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', handlePaymentChange);
+            });
+        });
+
+        // Manejar cambio de tipo de entrega
+        function handleDeliveryChange(e) {
+            const domicilioDetails = document.getElementById('domicilio-details');
+            const sucursalInfo = document.getElementById('sucursal-info');
+            const shippingCost = document.getElementById('shipping-cost');
+            const finalTotal = document.getElementById('final-total');
+
+            if (e.target.value === 'domicilio') {
+                domicilioDetails.classList.add('active');
+                sucursalInfo.classList.remove('active');
+                shippingCost.textContent = `Bs. ${costoEnvioDomicilio.toFixed(2)}`;
+                finalTotal.textContent = `Bs. ${(subtotal + costoEnvioDomicilio).toFixed(2)}`;
+            } else if (e.target.value === 'sucursal') {
+                domicilioDetails.classList.remove('active');
+                sucursalInfo.classList.add('active');
+                shippingCost.textContent = 'Bs. 0.00';
+                finalTotal.textContent = `Bs. ${subtotal.toFixed(2)}`;
+            }
+
+            updateQRAmount();
+        }
+
+        // Manejar cambio de forma de pago
+        function handlePaymentChange(e) {
+            const qrContainer = document.getElementById('qr-container');
+            
+            if (e.target.value === 'qr') {
+                qrContainer.classList.add('active');
+                updateQRAmount();
+            } else {
+                qrContainer.classList.remove('active');
+            }
+        }
+
+        // Actualizar monto en QR
+        function updateQRAmount() {
+            const qrAmount = document.getElementById('qr-amount');
+            const finalTotal = document.getElementById('final-total').textContent;
+            qrAmount.textContent = finalTotal;
+        }
+
+        // Procesar pedido
+        function procesarPedido() {
+            const delivery = document.querySelector('input[name="delivery"]:checked');
+            const payment = document.querySelector('input[name="payment"]:checked');
+
+            if (!delivery) {
+                alert('Por favor seleccione un tipo de entrega');
+                return;
+            }
+
+            if (!payment) {
+                alert('Por favor seleccione una forma de pago');
+                return;
+            }
+
+            // Validaciones adicionales para domicilio
+            if (delivery.value === 'domicilio') {
+                const ciudad = document.getElementById('ciudad').value;
+                const direccion = document.getElementById('direccion').value;
+
+                if (!ciudad) {
+                    alert('Por favor seleccione una ciudad');
+                    return;
+                }
+
+                if (!direccion.trim()) {
+                    alert('Por favor ingrese su dirección completa');
+                    return;
+                }
+            }
+
+            // Simular procesamiento
+            alert('¡Pedido confirmado! Procesando su solicitud...');
+            
+            // Aquí iría la lógica para enviar los datos al servidor
+            console.log('Datos del pedido:', {
+                tipoEntrega: delivery.value,
+                formaPago: payment.value,
+                ciudad: document.getElementById('ciudad').value,
+                direccion: document.getElementById('direccion').value,
+                total: document.getElementById('final-total').textContent
+            });
+        }
+    </script>
+</body>
+</html>

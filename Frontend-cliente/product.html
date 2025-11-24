@@ -1,0 +1,262 @@
+<!doctype html>
+<html class="no-js" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Barber HTML-5 Template </title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/code_style.css">
+    <link rel="stylesheet" href="public/css/carrito.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/css/slicknav.css">
+    <link rel="stylesheet" href="assets/css/flaticon.css">
+    <link rel="stylesheet" href="assets/css/gijgo.css">
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    
+</head>
+
+<body>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="assets/img/logo/loder.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .services-caption.text-center.mb-30{
+            background: #f8f8f8;
+            padding: 25px 15px 30px;
+            border-radius: 7px;
+        }
+    </style>
+    
+    <header>
+        <div class="header-area header-transparent pt-20">
+            <div class="main-header header-sticky">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-xl-2 col-lg-2 col-md-1">
+                            <div class="logo">
+                                <a href="index.html"><img src="assets/img/logo/logo.png" alt=""></a>
+                            </div>
+                        </div>
+                        <div class="col-xl-10 col-lg-10 col-md-10">
+                            <div class="menu-main d-flex align-items-center justify-content-end">
+                                <div class="main-menu f-right d-none d-lg-block">
+                                    <nav>
+                                        <ul id="navigation">
+                                            <li><a href="index.html">Inicio</a></li>
+                                            <li><a href="about.html">Nosotros</a></li>
+                                            <li><a href="services.html">Servicios</a></li>
+                                            <li><a href="paquetes.html">Paquetes</a></li>
+                                            <li class="active"><a href="product.html">Productos</a></li>
+                                            <li><a href="contact.html">Contáctanos</a></li>
+                                            <li style="margin-left: 10px;position: relative;left: 20px;"><a href="login.html?action=login">Ingresar</a></li> 
+                                        </ul>
+                                    </nav>
+                                </div>
+                                <div class="header-right-btn f-right d-none d-lg-block ml-30">
+                                    <a href="login.html?action=register" class="btn header-btn">Registrarse</a>
+                                </div>
+                            </div>
+                        </div>   
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!--carrito para productos-->
+    <div id="carritoSidebar" class="carrito-sidebar">
+        <div class="carrito-header">
+            <h4>Mi Carrito</h4>
+            <button class="close-carrito" onclick="toggleCarrito()">&times;</button>
+        </div>
+        <div class="carrito-contenido" id="carritoContenido">
+            <p class="carrito-vacio">Tu carrito está vacío</p>
+        </div>
+        <div class="carrito-footer">
+            <p class="carrito-total">Total: <strong>Bs. <span id="carritoTotal">0.00</span></strong></p>
+            <button id="btnFinalizarCompra" class="btn btn-primary btn-block" onclick="checkoutCarrito()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-70 text-center">
+                                <h2>Nuestros Servicios</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="product-area section-padding30">
+            <div class="container">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-xl-7 col-lg-8 col-md-11 col-sm-11">
+                        <div class="section-tittle text-center mb-90">
+                            <span>Productos Profesionales</span>
+                            <h2>Explora nuestros productos exclusivos</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="productos-container">
+                    <!-- Los productos se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+    
+
+    <footer>
+        <div class="footer-area section-bg" data-background="assets/img/gallery/footer_bg.png">
+            <div class="container">
+                <div class="footer-top footer-padding">
+                    <div class="row d-flex justify-content-between">
+                        <div class="col-xl-3 col-lg-4 col-md-5 col-sm-8">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-logo">
+                                    <a href="index.html"><img src="assets/img/logo/logo2_footer.png" alt=""></a>
+                                </div>
+                                <div class="footer-tittle">
+                                    <div class="footer-pera">
+                                        <p class="info1">Consultanos cualquier cosa a nuestro número o correo electrónico.</p>
+                                    </div>
+                                </div>
+                                <div class="footer-number">
+                                    <h4><span>+591 </span>74619000</h4>
+                                    <p>barberia2025@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-md-3 col-sm-5">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Ubicación</h4>
+                                    <ul>
+                                        <li><a href="#">Avanzado</a></li>
+                                        <li><a href="#">Gestión</a></li>
+                                        <li><a href="#">Corporativo</a></li>
+                                        <li><a href="#">Cliente</a></li>
+                                        <li><a href="#">Información</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-md-3 col-sm-5">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Explorar</h4>
+                                    <ul>
+                                        <li><a href="#">Cookies</a></li>
+                                        <li><a href="#">Acerca de</a></li>
+                                        <li><a href="#">Política de Privacidad</a></li>
+                                        <li><a href="#">Propiedades</a></li>
+                                        <li><a href="#">Licencias</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Suscríbete</h4>
+                                    <div class="footer-pera">
+                                        <p class="info1">Suscríbete ahora para recibir actualizaciones diarias</p>
+                                    </div>
+                                </div>
+                                <div class="footer-form">
+                                    <div id="mc_embed_signup">
+                                        <form target="_blank" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01" method="get" class="subscribe_form relative mail_part" novalidate="true">
+                                            <input type="email" name="EMAIL" id="newsletter-form-email" placeholder="Dirección de Correo Electrónico" class="placeholder hide-on-focus" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Tu dirección de correo electrónico'">
+                                            <div class="form-icon">
+                                                <button type="submit" name="submit" id="newsletter-submit" class="email_icon newsletter-submit button-contactForm">Enviar</button>
+                                            </div>
+                                            <div class="mt-10 info"></div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="row d-flex justify-content-between align-items-center">
+                        <div class="col-xl-9 col-lg-8">
+                            <div class="footer-copy-right">
+                                <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> Todos los derechos reservados | Este sitio Web está hecha con <i class="fa fa-heart" aria-hidden="true"></i> por Jorge y Sebastian.</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-4">
+                            <div class="footer-social f-right">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.facebook.com/sai4ull"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fas fa-globe"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- <div id="back-top">
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
+    </div> -->
+
+    <button id="carritoBoton" style="cursor: pointer;" onclick="toggleCarrito()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="carritoBadge">0</span>
+    </button>
+
+    <!-- Scripts - ORDEN IMPORTANTE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="./assets/js/popper.min.js"></script>
+    <script src="./assets/js/bootstrap.min.js"></script>
+    <script src="./assets/js/jquery.slicknav.min.js"></script>
+    <script src="./assets/js/owl.carousel.min.js"></script>
+    <script src="./assets/js/slick.min.js"></script>
+    <script src="./assets/js/wow.min.js"></script>
+    <script src="./assets/js/animated.headline.js"></script>
+    <script src="./assets/js/jquery.magnific-popup.js"></script>
+    <script src="./assets/js/gijgo.min.js"></script>
+    <script src="./assets/js/jquery.nice-select.min.js"></script>
+    <script src="./assets/js/jquery.sticky.js"></script>
+    <script src="./assets/js/jquery.counterup.min.js"></script>
+    <script src="./assets/js/waypoints.min.js"></script>
+    <script src="./assets/js/plugins.js"></script>
+    <script src="./assets/js/main.js"></script>
+    
+    <!-- Scripts personalizados - EN ESTE ORDEN -->
+    <script src="./assets/js/solicitudAjax.js"></script>
+    <script src="./assets/js/auth.js"></script>
+    <script src="./public/js/carrito.js"></script>
+    <script src="./public/js/productos-cliente.js"></script>
+
+
+</body>
+</html>

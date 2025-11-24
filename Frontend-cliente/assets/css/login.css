@@ -1,0 +1,137 @@
+body {
+  background: #eef2f3;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Imagen de fondo */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-image: url('../img/fondo_barberia.jpg'); /* Cambia esto */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -2;
+}
+
+/* Capa oscura encima del fondo para mejorar contraste */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* Ajusta la opacidad */
+  z-index: -1;
+}
+
+.form-container {
+  background: #fff;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-tabs {
+  display: flex;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  cursor: pointer;
+  background: #f5f5f5;
+  transition: background 0.3s;
+  font-weight: bold;
+}
+
+.tab.active {
+  background: #d19f68;
+  color: #fff;
+}
+
+.form-content .form-section {
+  display: none;
+}
+
+.form-content .form-section.active {
+  display: block;
+}
+
+.form-title {
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #555;
+}
+
+.form-group input {
+  width: 97%;
+  padding: 6px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-group input:focus,
+.form-group input:active {
+  outline: none;        
+  box-shadow: none;     
+}
+.two-columns {
+  display: flex;
+  gap: 15px;
+}
+
+.two-columns > div {
+  flex: 1;
+}
+
+.form-footer {
+  text-align: right;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.form-button {
+  width: 100%;
+  padding: 8px;
+  background: #d19f68;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 20px;
+}
+
+.form-button:hover {
+  background: #df9547;
+}

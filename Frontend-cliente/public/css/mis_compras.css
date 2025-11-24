@@ -1,0 +1,459 @@
+/* Estilos específicos para la página de compras */
+/* Extiende los estilos base de mi_cliente.css */
+
+.compras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.compra-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid #d4a574;
+    position: relative;
+}
+
+.compra-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.compra-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-top: 50px solid #f8f9fa;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.compra-card:hover::before {
+    border-top-color: #d4a574;
+}
+
+.compra-imagen-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.compra-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.compra-card:hover .compra-imagen {
+    transform: scale(1.05);
+}
+
+.compra-cantidad-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(212, 165, 116, 0.9);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+.compra-content {
+    padding: 25px;
+}
+
+.compra-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.compra-venta-id {
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.compra-fecha {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.compra-producto-nombre {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.compra-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.compra-detail-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.compra-detail-icon {
+    margin-right: 8px;
+    color: #d4a574;
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.compra-detail-value {
+    font-weight: 600;
+    color: #333;
+}
+
+.compra-entrega-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.compra-entrega-tipo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.compra-entrega-tipo .compra-detail-icon {
+    color: #28a745;
+    margin-right: 10px;
+}
+
+.compra-entrega-tipo .compra-detail-value {
+    color: #28a745;
+    font-weight: 700;
+}
+
+.compra-direccion {
+    font-size: 13px;
+    color: #666;
+    margin-left: 30px;
+}
+
+.compra-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 2px solid #f8f9fa;
+}
+
+.compra-total {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #d4a574;
+}
+
+.compra-pago-info {
+    text-align: right;
+}
+
+.compra-tipo-pago {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.compra-estado {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.estado-completado {
+    background: #d4edda;
+    color: #155724;
+}
+
+.estado-pendiente {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.estado-cancelado {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Imagen de placeholder para productos sin imagen */
+.compra-imagen-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+    color: #6c757d;
+    font-size: 2rem;
+}
+
+/* Efectos especiales para las cards */
+.compra-card.delivery {
+    border-left-color: #28a745;
+}
+
+.compra-card.sucursal {
+    border-left-color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .compras-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .compra-details {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .compra-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .compra-pago-info {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .compra-content {
+        padding: 20px;
+    }
+    
+    .compra-producto-nombre {
+        font-size: 1.1rem;
+    }
+    
+    .compra-total {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.compra-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.compra-card:nth-child(even) {
+    animation-delay: 0.1s;
+}
+
+.compra-card:nth-child(3n) {
+    animation-delay: 0.2s;
+}
+
+/* Estados de carga para imágenes */
+.compra-imagen.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Filtros específicos para compras */
+.status-filter[data-entrega="1"] {
+    border-color: #28a745;
+}
+
+.status-filter[data-entrega="1"]:hover,
+.status-filter[data-entrega="1"].active {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.status-filter[data-entrega="2"] {
+    border-color: #007bff;
+}
+
+.status-filter[data-entrega="2"]:hover,
+.status-filter[data-entrega="2"].active {
+    background: #007bff;
+    border-color: #007bff;
+}
+
+/* Estilos adicionales para el botón de recibo en compras */
+.compra-acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.compra-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.compra-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #cea272;
+    order: 1;
+}
+
+.compra-acciones {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilos del botón de recibo (reutilizando los estilos de citas) */
+.btn-recibo {
+    background: linear-gradient(135deg, #cea272, #b8956a);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(206, 162, 114, 0.3);
+    white-space: nowrap;
+}
+
+.btn-recibo:hover {
+    background: linear-gradient(135deg, #b8956a, #a68660);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(206, 162, 114, 0.4);
+    color: white;
+}
+
+.btn-recibo:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(206, 162, 114, 0.3);
+}
+
+.btn-recibo i {
+    font-size: 0.85rem;
+}
+
+/* Estados de compra */
+.compra-estado {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.estado-completado {
+    background-color: #28a745;
+    color: white;
+}
+
+.estado-pendiente {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.estado-cancelado {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .compra-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .compra-total {
+        text-align: center;
+        order: 1;
+    }
+    
+    .compra-acciones {
+        justify-content: center;
+        order: 2;
+    }
+    
+    .btn-recibo {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .compra-acciones {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-recibo {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+    }
+}

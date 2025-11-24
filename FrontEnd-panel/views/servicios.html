@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Servicios - Barbería Estilo AI</title>
+  <link rel="stylesheet" href="../public/css/style.css"/>
+  <style>
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .tarjeta {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .tarjeta:hover {
+      transform: scale(1.03);
+    }
+    .tarjeta img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .tarjeta div {
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Barbería Estilo AI</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="acerca.html">Acerca</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="asistente.html">Asistente</a>
+      <a href="venta.html">Venta de Productos</a>
+
+    </nav>
+  </header>
+
+  <main>
+    <h2 style="text-align:center;">Nuestros Servicios</h2>
+    <div class="servicios">
+      <div class="tarjeta">
+        <img src="../public/images/corte_clasico.jpg" alt="Corte clásico">
+        <div>
+          <h3>Corte Clásico</h3>
+          <p>Look limpio y elegante para cualquier ocasión. ($8)</p>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <img src="../public/images/Mid-Fade.webp" alt="Fade">
+        <div>
+          <h3>Fade (Degradado)</h3>
+          <p>Estilo moderno con transiciones suaves. ($10)</p>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <img src="../public/images/corte infantil.jpg" alt="Corte infantil">
+        <div>
+          <h3>Corte Infantil</h3>
+          <p>Cómodo y con estilo para los pequeños. ($6)</p>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <img src="../public/images/arregelo de barba.jpg" alt="Barba">
+        <div>
+          <h3>Arreglo de Barba</h3>
+          <p>Recorte, perfilado y tratamiento con aceites. ($6)</p>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <img src="../public/images/paquete2.0" alt="Paquete premium">
+        <div>
+          <h3>Paquete Premium</h3>
+          <p>Corte + barba + lavado + masaje capilar. ($18)</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Barbería Estilo AI</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Gestión de Citas - Corona Admin</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="assets/vendors/jvectormap/jquery-jvectormap.css">
+    <link rel="stylesheet" href="assets/vendors/flag-icon-css/css/flag-icon.min.css">
+    <link rel="stylesheet" href="assets/vendors/owl-carousel-2/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/vendors/owl-carousel-2/owl.theme.default.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/do_style.css">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  </head>
+  <body>
+    <!-- 1. PRIMERO: jQuery y librerías base -->
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    
+    <!-- 2. SEGUNDO: Plugins y librerías adicionales -->
+    <script src="assets/vendors/chart.js/Chart.min.js"></script>
+    <script src="assets/vendors/progressbar.js/progressbar.min.js"></script>
+    <script src="assets/vendors/jvectormap/jquery-jvectormap.min.js"></script>
+    <script src="assets/vendors/jvectormap/jquery-jvectormap-world-mill-en.js"></script>
+    <script src="assets/vendors/owl-carousel-2/owl.carousel.min.js"></script>
+    
+    <!-- 3. TERCERO: Scripts del template -->
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/hoverable-collapse.js"></script>
+    <script src="assets/js/misc.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/todolist.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    
+    <!-- 4. CUARTO: Toastr -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    
+    <!-- 5. QUINTO: Tus archivos JavaScript (que dependen de jQuery) -->
+    <script src="public/js/utiles.js"></script>
+    <script src="public/js/auth.js"></script>
+    <script src="public/js/citas.js"></script>
+    <script src="public/js/session.js"></script>
+    
+    <!-- 6. SEXTO: Tu código que usa jQuery -->
+    <script>
+        // Verificar que sea administrador o empleado
+        $(document).ready(function() {
+            const usuario = verificarRolAdministrativo();
+            if (usuario) {
+                actualizarNombreUsuario();
+            }
+        });
+    </script>
+
+    <div class="container-scroller">
+      <!-- partial:partials/_sidebar.html -->
+      <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+          <a class="sidebar-brand brand-logo" href="index.html"><img src="assets/images/barberia_logo.png" alt="logo" /></a>
+          <a class="sidebar-brand brand-logo-mini" href="index.html"><img src="assets/images/barberia_logo_mini.png" alt="logo" /></a>
+        </div>
+        <ul class="nav">
+          <li class="nav-item profile">
+            <div class="profile-desc">
+              <div class="profile-pic">
+                <div class="count-indicator">
+                  <img class="img-xs rounded-circle " src="assets/images/foto_user.jpg" alt="">
+                  <span class="count bg-success"></span>
+                </div>
+                <div class="profile-name">
+                  <h5 class="mb-0 font-weight-normal">Henry Klein</h5>
+                  <span>Gold Member</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-category">
+            <span class="nav-link">Menu</span>
+          </li>
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="index.html">
+              <span class="menu-icon"><i class="mdi mdi-speedometer"></i></span>
+              <span class="menu-title">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="usuarios.html">
+              <span class="menu-icon"><i class="mdi mdi-account"></i></span>
+              <span class="menu-title">Usuarios</span>
+            </a>
+          </li>
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="productos.html">
+              <span class="menu-icon"><i class="mdi mdi-package-variant-closed"></i></span>
+              <span class="menu-title">Productos</span>
+            </a>
+          </li>
+          <!-- MENÚ DE SERVICIOS -->
+          <li class="nav-item menu-items">
+            <a class="nav-link" data-toggle="collapse" href="#menu-servicios" aria-expanded="true" aria-controls="menu-servicios">
+              <span class="menu-icon"><i class="mdi mdi-content-cut"></i></span>
+              <span class="menu-title">Servicios</span>
+              <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="menu-servicios">
+              <ul class="nav flex-column sub-menu">
+                <li class="nav-item"> <a class="nav-link" href="servicios.html">Servicios</a></li>
+                <li class="nav-item"> <a class="nav-link" href="paquetes.html">Paquetes</a></li>
+                <li class="nav-item"> <a class="nav-link" href="citas.html">Reservas</a></li>
+              </ul>
+            </div>
+          </li>
+          <!-- MENÚ DE VENTAS -->
+          <li class="nav-item menu-items">
+            <a class="nav-link" data-toggle="collapse" href="#menu-ventas" aria-expanded="false" aria-controls="menu-ventas">
+              <span class="menu-icon"><i class="mdi mdi-currency-usd"></i></span>
+              <span class="menu-title">Ventas</span>
+              <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="menu-ventas">
+              <ul class="nav flex-column sub-menu">
+                <li class="nav-item"> <a class="nav-link" href="ganancias.html">Ganancias</a></li>
+                <li class="nav-item"> <a class="nav-link" href="anulados.html">Anulados</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <!-- partial -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- partial:partials/_navbar.html -->
+        <nav class="navbar p-0 fixed-top d-flex flex-row">
+          <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+            <a class="navbar-brand brand-logo-mini" href="index.html"><img src="assets/images/logo-mini.svg" alt="logo" /></a>
+          </div>
+          <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
+            <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+              <span class="mdi mdi-menu"></span>
+            </button>
+            <ul class="navbar-nav navbar-nav-right">
+              <li class="nav-item dropdown">
+                <a class="nav-link" id="profileDropdown" href="#" data-toggle="dropdown">
+                  <div class="navbar-profile">
+                    <img class="img-xs rounded-circle" src="assets/images/foto_user.jpg" alt="">
+                    <p class="mb-0 d-none d-sm-block navbar-profile-name">Henry Klein</p>
+                    <i class="mdi mdi-menu-down d-none d-sm-block"></i>
+                  </div>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="profileDropdown">
+                  <h6 class="p-3 mb-0">Perfil</h6>
+                  <div class="dropdown-divider"></div>
+
+                  <a class="dropdown-item preview-item" href="#" onclick="cerrarSesion()">
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon bg-dark rounded-circle">
+                        <i class="mdi mdi-logout text-danger"></i>
+                      </div>
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject mb-1">Cerrar Sesión</p>
+                    </div>
+                  </a>
+                </div>
+              </li>
+            </ul>
+            <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+              <span class="mdi mdi-format-line-spacing"></span>
+            </button>
+          </div>
+        </nav>
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            
+           <div class="row">
+                <div class="card" style="width: 100%;">
+                    <div class="card-body">  
+                        <h4 class="card-title">Gestión de Citas</h4>
+
+                        <!-- Controles superiores -->
+                        <div class="row mb-3 align-items-end">
+
+                          <!-- Botón Refrescar -->
+                          <div class="col-md-6 col-lg-3 mt-3 mt-lg-0">
+                            <label class="invisible d-block">Actualizar</label> <!-- para alinear -->
+                            <button id="btnRefrescar" style="width: 180px;" type="button" class="btn btn-info btn-block">
+                              <i class="mdi mdi-refresh"></i> Actualizar Lista
+                            </button>
+                          </div>
+
+                          <!-- Filtro por Fecha -->
+                          <div class="col-md-6 col-lg-4">
+                            <label for="filtroFecha">Filtrar por Fecha:</label>
+                            <div class="input-group">
+                              <input type="date" id="fechaInicio" class="form-control" />
+                              <input type="date" id="fechaFin" class="form-control ml-2" />
+                              <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="filtrarPorFecha()">Filtrar</button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Filtro por Estado -->
+                          <div class="col-md-12 col-lg-5 mt-3 mt-lg-0">
+                            <label for="filtroEstado">Filtrar por Estado:</label>
+                            <select class="form-control" id="filtroEstado" onchange="filtrarPorEstado(this.value)">
+                              <option value="todos">📋 Todos los estados</option>
+                              <option value="1">🟡 Pendientes</option>
+                              <option value="0">🟢 Completadas</option>
+                              <option value="-1">🔴 Canceladas</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        
+                        <!-- Tabla de citas -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="tblCitas">
+                                <thead>
+                                    <tr style="background-color: #131415; color: white;">
+                                        <th scope="col">N°</th>
+                                        <th scope="col">Cliente</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Fecha</th>
+                                        <th scope="col">Hora</th>
+                                        <th scope="col">Servicio/Paquete</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Total</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Los datos se cargan dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Información de paginación -->
+                        <div class="d-flex justify-content-between align-items-center mb-3" style="margin-top: 15px;">
+                            <div>
+                                <span class="text-muted">Mostrando <span id="inicio">0</span> a <span id="fin">0</span> de <span id="total">0</span> registros</span>
+                            </div>
+
+                            <!-- Controles de paginación -->
+                            <nav aria-label="Paginación de citas">
+                                <ul class="pagination justify-content-center" id="paginacion">
+                                    <!-- Los botones de paginación se generan dinámicamente -->
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+           </div>
+            
+          </div>
+          <!-- content-wrapper ends -->
+          <!-- partial:partials/_footer.html -->
+          <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © 2025</span>
+              <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/bootstrap-admin-template/" target="_blank">Desarrollo WEB II</a> </span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+
+    <!-- Modal para Ver Detalle de Cita -->
+    <div class="modal fade" id="detalleCitaModal" tabindex="-1" role="dialog" aria-labelledby="detalleCitaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detalleCitaLabel">Detalle de la Cita</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="detalleCitaContent">
+                    <!-- El contenido se carga dinámicamente -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Cambiar Estado de Cita -->
+    <div class="modal fade" id="cambiarEstadoModal" tabindex="-1" role="dialog" aria-labelledby="cambiarEstadoLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cambiarEstadoLabel">Cambiar Estado de Cita</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="cambiarEstadoContent">
+                    <!-- El contenido se carga dinámicamente -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmarCambioEstado()">Actualizar Estado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </body>
+</html>

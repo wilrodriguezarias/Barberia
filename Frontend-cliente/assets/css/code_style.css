@@ -1,0 +1,252 @@
+/* --- Modal y Overlay --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+.modal-overlay.active {
+    display: flex;
+}
+.modal-container {
+    background: white;
+    border-radius: 15px;
+    padding: 0;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: slideInUp 0.4s ease-out;
+    position: relative;
+}
+body.modal-open {
+    overflow: hidden;
+}
+
+/* --- Modal Header --- */
+.modal-header {
+    background: linear-gradient(135deg, #d19f68, #c08a55);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+.modal-title { font-size: 24px; font-weight: bold; margin-bottom: 5px; }
+.modal-subtitle { font-size: 14px; opacity: 0.9; }
+.close-btn {
+    position: absolute; top: 15px; right: 20px;
+    background: none; border: none;
+    color: white; font-size: 28px;
+    cursor: pointer; width: 35px; height: 35px;
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    transition: background-color 0.3s;
+}
+.close-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+/* --- Modal Body & Formulario --- */
+.modal-body { 
+    padding: 30px; 
+    overflow-y: auto; 
+    max-height: calc(100vh - 150px);
+}
+
+.form-group { margin-bottom: 25px; position: relative; }
+.form-label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; font-size: 14px; }
+.form-input {
+    width: 100%; padding: 12px 15px;
+    border: 2px solid #e0e0e0; border-radius: 8px;
+    font-size: 16px; transition: all 0.3s;
+    background-color: #f9f9f9; font-family: inherit;
+    box-sizing: border-box;
+}
+.form-input:focus {
+    outline: none; border-color: #d19f68;
+    box-shadow: 0 0 0 3px rgba(209, 159, 104, 0.1);
+    background-color: white;
+}
+.form-input[readonly] { background-color: #f5f5f5; color: #666; cursor: not-allowed; }
+.error-message { color: #e74c3c; font-size: 12px; margin-top: 5px; display: none; }
+.error-message.show { display: block; }
+.form-input.error { border-color: #e74c3c; box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1); }
+.datetime-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+/* --- Time Picker Personalizado --- */
+.time-picker-container {
+    display: flex;
+    gap: 1px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s;
+}
+
+.time-picker-container:focus-within {
+    border-color: #d19f68;
+    box-shadow: 0 0 0 3px rgba(209, 159, 104, 0.1);
+}
+
+.time-section {
+    flex: 1;
+    background: white;
+}
+
+.time-section-header {
+    background: #f8f9fa;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.time-options {
+    max-height: 150px;
+    overflow-y: auto;
+    background: white;
+}
+
+.time-option {
+    padding: 10px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #333;
+}
+
+.time-option:hover {
+    background-color: #f8f9fa;
+}
+
+.time-option.selected {
+    background-color: #d19f68;
+    color: white;
+    font-weight: 600;
+}
+
+.time-option:last-child {
+    border-bottom: none;
+}
+
+.selected-time {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    border: 1px solid #e0e0e0;
+}
+
+.selected-time.has-value {
+    background: linear-gradient(135deg, #d19f68, #c08a55);
+    color: white;
+    font-weight: 600;
+}
+
+/* Scrollbar personalizado para las opciones */
+.time-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.time-options::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.time-options::-webkit-scrollbar-thumb {
+    background: #d19f68;
+    border-radius: 3px;
+}
+
+.time-options::-webkit-scrollbar-thumb:hover {
+    background: #c08a55;
+}
+
+/* --- Mensaje de éxito --- */
+.success-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.success-icon {
+    margin: 0 auto 20px;
+    width: 80px;
+    height: 80px;
+    animation: successPulse 0.6s ease-out;
+}
+
+.success-title {
+    color: #4CAF50;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 15px 0 10px;
+    letter-spacing: 1px;
+}
+
+.success-subtitle {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* --- Botones --- */
+.btn-reservar {
+    background-color: #d19f68 !important; color: #000 !important;
+    padding: 15px !important; border: none !important; cursor: pointer !important;
+    font-size: 16px; transition: background-color 0.3s, transform 0.2s;
+    border-radius: 5px;
+}
+.btn-reservar:hover { background-color: #c08a55 !important; transform: translateY(-2px); }
+
+.submit-btn {
+    width: 100%; background: linear-gradient(135deg, #d19f68, #c08a55);
+    color: white; padding: 15px; border: none; border-radius: 8px;
+    font-size: 18px; font-weight: 600; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s; margin-top: 10px;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(209, 159, 104, 0.3); }
+
+/* --- Animaciones --- */
+@keyframes fadeIn { 
+    from { opacity: 0; } 
+    to { opacity: 1; } 
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(50px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes successPulse {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .datetime-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .modal-container {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,168 @@
+/* Estilos adicionales para la página de usuarios */
+
+/* Estilo para los enlaces editables */
+.spanHyperLink {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.spanHyperLink:hover {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+/* Alineación central */
+.alinearCentro {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* Estilos para la paginación */
+.pagination {
+    margin-bottom: 0;
+}
+
+.pagination .page-link {
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+    padding: 0.375rem 0.75rem;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    cursor: auto;
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+
+.pagination .page-link:hover {
+    color: #0056b3;
+    text-decoration: none;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+/* Estilos para los botones de acción */
+.btn-sm {
+    margin-right: 5px;
+}
+
+.btn-sm:last-child {
+    margin-right: 0;
+}
+
+/* Responsive para tabla */
+@media (max-width: 768px) {
+    .table-responsive {
+        border: 0;
+    }
+    
+    .table-responsive table {
+        min-width: 700px;
+    }
+}
+
+/* Estilos para el selector de registros por página */
+.form-select-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.2rem;
+}
+
+/* Animación para las filas de la tabla */
+.table tbody tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Estilos para los modales */
+
+
+.modal-title {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Estilos para los checkbox */
+.form-check-input:checked {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+/* Estilos para los campos de formulario */
+.form-group label {
+    font-weight: 500;
+    color: #fff;
+}
+
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Estilos para las notificaciones toastr */
+.toast-success {
+    background-color: #28a745;
+}
+
+.toast-error {
+    background-color: #dc3545;
+}
+
+.toast-info {
+    background-color: #17a2b8;
+}
+
+.toast-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+.form-control{
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 1px solid #68696a !important;
+}
+select.form-control{
+    border:  1px solid #68696a !important;
+}
+.modal-header{
+    background-color: #191c24;
+    color: #fff !important;
+}
+.modal-body{
+    background-color: #191c24;
+}
+.modal-footer{
+    background-color: #191c24;
+}
+.close{
+    color: #fff !important;
+}
+.form-check .form-check-label{
+    color: #fff !important;
+}
+.text-muted{
+    color: #fff !important;
+}
+li.list-group-item{
+    color: #000 !important;
+}
+
+.col-descripcion {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre-wrap;
+  line-height: 0.5px;
+}

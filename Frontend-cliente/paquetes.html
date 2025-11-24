@@ -1,0 +1,610 @@
+<!doctype html>
+<html class="no-js" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Barber HTML-5 Template </title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/code_style.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="assets/css/slicknav.css">
+    <link rel="stylesheet" href="assets/css/flaticon.css">
+    <link rel="stylesheet" href="assets/css/gijgo.css">
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Estilos adicionales para el carrusel -->
+    <style>
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: transparent;
+        }
+        
+        .carousel-inner img {
+            width: 100%;
+            height: 200px;
+            object-fit:contain;
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(209, 159, 104, 0.8);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .carousel-control-prev {
+            left: 10px;
+        }
+        
+        .carousel-control-next {
+            right: 10px;
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .carousel-indicators {
+            bottom: -40px;
+        }
+        
+        .carousel-indicators li {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(209, 159, 104, 0.5);
+            border: none;
+        }
+        
+        .carousel-indicators .active {
+            background-color: #d19f68;
+        }
+        
+        /* Estilos adicionales para servicios incluidos */
+        #serviciosIncluidos {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #d19f68;
+        }
+        
+        #serviciosIncluidos h4 {
+            color: #d19f68;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        #serviciosIncluidos ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        #serviciosIncluidos li {
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        #serviciosIncluidos li:last-child {
+            border-bottom: none;
+        }
+        
+        #duracionInfo {
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="assets/img/logo/loder.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="header-area header-transparent pt-20">
+            <div class="main-header header-sticky">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-xl-2 col-lg-2 col-md-1">
+                            <div class="logo">
+                                <a href="index.html"><img src="assets/img/logo/logo.png" alt=""></a>
+                            </div>
+                        </div>
+                        <div class="col-xl-10 col-lg-10 col-md-10">
+                            <div class="menu-main d-flex align-items-center justify-content-end">
+                                <div class="main-menu f-right d-none d-lg-block">
+                                    <nav>
+                                        <ul id="navigation">
+                                            <li><a href="index.html">Inicio</a></li>
+                                            <li><a href="about.html">Nosotros</a></li>
+                                            <li><a href="services.html">Servicios</a></li>
+                                            <li class="active"><a href="paquetes.html">Paquetes</a></li>
+                                            <li><a href="product.html">Productos</a></li>
+                                            <li><a href="contact.html">Contáctanos</a></li>
+                                            <li style="margin-left: 10px;position: relative;left: 20px;"><a href="login.html?action=login">Ingresar</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                                <div class="header-right-btn f-right d-none d-lg-block ml-30">
+                                    <a href="login.html?action=register" class="btn header-btn">Registrarse</a>
+                                </div>
+                            </div>
+                        </div>   
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-70 text-center">
+                                <h2>Nuestros Paquetes</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Paquetes -->
+        <section class="service-area section-padding30">
+            <div class="container">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-xl-7 col-lg-8 col-md-11 col-sm-11">
+                        <div class="section-tittle text-center mb-90">
+                            <span>Paquetes especiales</span>
+                            <h2>Elige un paquete y agenda una cita</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="paquetes-container">
+                    <!-- Los paquetes se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de reservas para paquetes - ACTUALIZADO -->
+    <div class="modal-overlay" id="reservaModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <div class="modal-title">Reservar Paquete</div>
+            </div>
+            <div class="modal-body">
+                <div id="formContainer">
+                    <form id="reservaForm" novalidate>
+                        <div class="service-info">
+                            <h3>Información del Paquete</h3>
+                            <div class="form-group">
+                                <label class="form-label">Nombre del Paquete</label>
+                                <input type="text" class="form-input" id="nombreServicio" readonly>
+                            </div>
+                            
+                            <!-- Contenedor para servicios incluidos -->
+                            <div id="serviciosIncluidos">
+                                <!-- Se llenará dinámicamente con JavaScript -->
+                            </div>
+                            
+                            <div class="datetime-row">
+                                <div class="form-group">
+                                    <label class="form-label">Duración Total Estimada</label>
+                                    <input type="text" class="form-input" id="duracionServicio" readonly>
+                                    <div id="duracionInfo"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Precio Total</label>
+                                    <input type="text" class="form-input" id="precioServicio" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="datetime-row">
+                            <div class="form-group">
+                                <label class="form-label">Fecha de Reserva</label>
+                                <input type="date" class="form-input" id="fechaReserva" required>
+                                <div class="error-message" id="fechaError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Hora</label>
+                                <div class="time-picker-container">
+                                    <div class="time-section">
+                                        <div class="time-section-header">Hora</div>
+                                        <div class="time-options" id="horaOptions">
+                                            <!-- Se generará dinámicamente con JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="time-section">
+                                        <div class="time-section-header">Minutos</div>
+                                        <div class="time-options" id="minutoOptions">
+                                            <div class="time-option" data-value="00">00</div>
+                                            <div class="time-option" data-value="30">30</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="horaReserva" required>
+                                <div class="selected-time" id="selectedTime">Selecciona una hora</div>
+                                <div class="error-message" id="horaError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="alert alert-info" style="background-color: #e7f3ff; border: 1px solid #b3d9ff; border-radius: 4px; padding: 10px; margin: 15px 0;">
+                                <strong>💡 Información importante:</strong><br>
+                                • El tiempo de reserva considera todos los servicios incluidos en el paquete<br>
+                                • La disponibilidad se verifica automáticamente según la duración total<br>
+                                • Los domingos no hay atención
+                            </div>
+                        </div>
+                        
+                        <div class="error-message" id="submitError"></div>
+                        <button type="button" class="submit-btn" id="submitBtn">Confirmar Reserva de Paquete</button>
+                    </form>
+                </div>
+                
+                <!-- Mensaje de éxito -->
+                <div id="successMessage" style="display: none;">
+                    <div class="success-container">
+                        <div class="success-icon">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" fill="#4CAF50"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h2 class="success-title">PAQUETE RESERVADO</h2>
+                        <p class="success-subtitle">Tu cita de paquete ha sido agendada exitosamente</p>
+                        <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border-radius: 8px; text-align: left;">
+                            <p><strong>Recuerda:</strong></p>
+                            <ul style="margin: 5px 0; padding-left: 20px;">
+                                <li>Llega 10 minutos antes de tu cita</li>
+                                <li>El paquete incluye múltiples servicios</li>
+                                <li>Puedes ver tus citas en tu perfil</li>
+                            </ul>
+                        </div>
+                        <button class="submit-btn" onclick="closeModal()">Entendido</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-area section-bg" data-background="assets/img/gallery/footer_bg.png">
+            <div class="container">
+                <div class="footer-top footer-padding">
+                    <div class="row d-flex justify-content-between">
+                        <div class="col-xl-3 col-lg-4 col-md-5 col-sm-8">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-logo">
+                                    <a href="index.html"><img src="assets/img/logo/logo2_footer.png" alt=""></a>
+                                </div>
+                                <div class="footer-tittle">
+                                    <div class="footer-pera">
+                                        <p class="info1">Consultanos cualquier cosa a nuestro número o correo electrónico.</p>
+                                    </div>
+                                </div>
+                                <div class="footer-number">
+                                    <h4><span>+591 </span>74619000</h4>
+                                    <p>barberia2025@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-md-3 col-sm-5">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Ubicación</h4>
+                                    <ul>
+                                        <li><a href="#">Avanzado</a></li>
+                                        <li><a href="#">Gestión</a></li>
+                                        <li><a href="#">Corporativo</a></li>
+                                        <li><a href="#">Cliente</a></li>
+                                        <li><a href="#">Información</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-md-3 col-sm-5">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Explorar</h4>
+                                    <ul>
+                                        <li><a href="#">Cookies</a></li>
+                                        <li><a href="#">Acerca de</a></li>
+                                        <li><a href="#">Política de Privacidad</a></li>
+                                        <li><a href="#">Propiedades</a></li>
+                                        <li><a href="#">Licencias</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Suscríbete</h4>
+                                    <div class="footer-pera">
+                                        <p class="info1">Suscríbete ahora para recibir actualizaciones diarias</p>
+                                    </div>
+                                </div>
+                                <div class="footer-form">
+                                    <div id="mc_embed_signup">
+                                        <form target="_blank" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01" method="get" class="subscribe_form relative mail_part" novalidate="true">
+                                            <input type="email" name="EMAIL" id="newsletter-form-email" placeholder="Dirección de Correo Electrónico" class="placeholder hide-on-focus" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Tu dirección de correo electrónico'">
+                                            <div class="form-icon">
+                                                <button type="submit" name="submit" id="newsletter-submit" class="email_icon newsletter-submit button-contactForm">Enviar</button>
+                                            </div>
+                                            <div class="mt-10 info"></div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="row d-flex justify-content-between align-items-center">
+                        <div class="col-xl-9 col-lg-8">
+                            <div class="footer-copy-right">
+                                <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> Todos los derechos reservados | Este sitio Web está hecha con <i class="fa fa-heart" aria-hidden="true"></i> por Jorge y Sebastian.</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-4">
+                            <div class="footer-social f-right">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.facebook.com/sai4ull"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fas fa-globe"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="back-top">
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
+    </div>
+
+    <!-- Scripts - ORDEN IMPORTANTE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="./assets/js/popper.min.js"></script>
+    <script src="./assets/js/bootstrap.min.js"></script>
+    <script src="./assets/js/jquery.slicknav.min.js"></script>
+    <script src="./assets/js/owl.carousel.min.js"></script>
+    <script src="./assets/js/slick.min.js"></script>
+    <script src="./assets/js/wow.min.js"></script>
+    <script src="./assets/js/animated.headline.js"></script>
+    <script src="./assets/js/jquery.magnific-popup.js"></script>
+    <script src="./assets/js/gijgo.min.js"></script>
+    <script src="./assets/js/jquery.nice-select.min.js"></script>
+    <script src="./assets/js/jquery.sticky.js"></script>
+    <script src="./assets/js/jquery.counterup.min.js"></script>
+    <script src="./assets/js/waypoints.min.js"></script>
+    <script src="./assets/js/plugins.js"></script>
+    <script src="./assets/js/main.js"></script>
+    
+    <!-- Scripts personalizados - EN ESTE ORDEN -->
+    <script src="./assets/js/solicitudAjax.js"></script>
+    <script src="./assets/js/auth.js"></script>
+    
+    <!-- Script para cargar paquetes -->
+    <script>
+        // paquetes-cliente.js
+        var _paquetesCliente = [];
+
+        function cargarPaquetes() {
+            const url = 'http://localhost:2288/paquete/obtenerPaquetes';
+
+            mostrarCargandoPaquetes(true);
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    mostrarCargandoPaquetes(false);
+                    if (response.Success) {
+                        _paquetesCliente = response.Data;
+                        renderizarPaquetes(_paquetesCliente);
+                        console.log('Paquetes cargados:', _paquetesCliente.length);
+                    } else {
+                        console.error('Error del servidor:', response.Mensaje);
+                        mostrarErrorPaquetes('Error al cargar paquetes: ' + response.Mensaje);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    mostrarCargandoPaquetes(false);
+                    console.error('Error AJAX:', error);
+                    mostrarErrorPaquetes('Error de conexión al cargar paquetes');
+                }
+            });
+        }
+
+        function renderizarPaquetes(paquetes) {
+            const contenedor = $('#paquetes-container');
+
+            if (!contenedor.length) {
+                console.error('Contenedor #paquetes-container no encontrado');
+                return;
+            }
+
+            contenedor.empty();
+
+            if (paquetes.length === 0) {
+                mostrarMensajeVacioPaquetes();
+                return;
+            }
+
+            paquetes.forEach(function(paquete) {
+                const paqueteHTML = crearTarjetaPaqueteConCarrusel(paquete);
+                contenedor.append(paqueteHTML);
+            });
+
+            // Inicializar los carruseles después de crear el HTML
+            setTimeout(function() {
+                $('.carousel').carousel();
+            }, 100);
+        }
+
+        function crearTarjetaPaqueteConCarrusel(paquete) {
+            const imagenes = (paquete.servicios_imagenes || '').split(',').filter(img => img.trim() !== '');
+            const carouselId = `carouselPaquete${paquete.paquete_id}`;
+            const precio = parseFloat(paquete.precio_paquete || 0).toFixed(2);
+            const servicios = paquete.servicios_nombres || 'Sin servicios listados';
+            
+            // Si no hay imágenes, usar imagen por defecto
+            if (imagenes.length === 0) {
+                imagenes.push('assets/img/gallery/service-default.jpg');
+            }
+            
+            // Crear indicadores del carrusel
+            const indicadores = imagenes.map((_, index) => `
+                <li data-target="#${carouselId}" data-slide-to="${index}" ${index === 0 ? 'class="active"' : ''}></li>
+            `).join('');
+
+            // Crear items del carrusel
+            const items = imagenes.map((url, index) => `
+                <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                    <img class="d-block w-100" src="${url.trim()}" alt="Imagen ${index + 1}" 
+                         onerror="this.src='assets/img/gallery/service-default.jpg'">
+                </div>
+            `).join('');
+
+            return `
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="services-caption text-center mb-30">
+                        <div class="carousel-container">
+                            <div id="${carouselId}" class="carousel slide" data-ride="carousel" data-interval="3000">
+                                ${imagenes.length > 1 ? `<ol class="carousel-indicators">${indicadores}</ol>` : ''}
+                                <div class="carousel-inner">
+                                    ${items}
+                                </div>
+                                ${imagenes.length > 1 ? `
+                                    <a class="carousel-control-prev" href="#${carouselId}" role="button" data-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Anterior</span>
+                                    </a>
+                                    <a class="carousel-control-next" href="#${carouselId}" role="button" data-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">Siguiente</span>
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h4><a href="#" style="color: #333; text-decoration: none;">${paquete.nombre_paquete}</a></h4>
+                            <p><strong>Incluye:</strong> ${servicios}</p>
+                            <p style="font-size: 18px; color: #d19f68; font-weight: bold; margin: 15px 0;">
+                                Bs. ${precio}
+                            </p>
+                            <button class="btn-reservar" onclick="abrirModalReserva('${paquete.paquete_id}', '${paquete.nombre_paquete}', '${precio}')">
+                                Reservar Paquete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function mostrarCargandoPaquetes(mostrar) {
+            const contenedor = $('#paquetes-container');
+            if (mostrar) {
+                contenedor.html(`
+                    <div class="col-12 text-center">
+                        <div class="services-caption text-center mb-30">
+                            <div class="service-icon">
+                                <i class="fas fa-spinner fa-spin fa-3x" style="color: #d19f68;"></i>
+                            </div>
+                            <div class="service-cap">
+                                <h4>Cargando paquetes...</h4>
+                                <p>Por favor espera un momento</p>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+        }
+
+        function mostrarMensajeVacioPaquetes() {
+            const contenedor = $('#paquetes-container');
+            contenedor.html(`
+                <div class="col-12 text-center">
+                    <div class="services-caption text-center mb-30">
+                        <div class="service-icon">
+                            <i class="fas fa-box-open fa-3x" style="color: #ccc;"></i>
+                        </div>
+                        <div class="service-cap">
+                            <h4>No hay paquetes disponibles</h4>
+                            <p>Vuelve pronto para ver nuestros paquetes</p>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        function mostrarErrorPaquetes(mensaje) {
+            const contenedor = $('#paquetes-container');
+            contenedor.html(`
+                <div class="col-12 text-center">
+                    <div class="services-caption text-center mb-30">
+                        <div class="service-icon">
+                            <i class="fas fa-exclamation-triangle fa-3x" style="color: #dc3545;"></i>
+                        </div>
+                        <div class="service-cap">
+                            <h4>Error al cargar paquetes</h4>
+                            <p>${mensaje}</p>
+                            <button class="btn-reservar" onclick="cargarPaquetes()">Reintentar</button>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Inicializar cuando el documento esté listo
+        $(document).ready(function() {
+            cargarPaquetes();
+        });
+    </script>
+    
+    <!-- Script para las citas de paquetes -->
+    <script src="./public/js/paquete-cita.js"></script>
+
+</body>
+</html>
